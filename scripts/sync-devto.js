@@ -24,7 +24,7 @@ function mapTopic(tags, title) {
   const s = ((Array.isArray(tags) ? tags.join(' ') : '') + ' ' + (title || '')).toLowerCase();
   if (/security|crypto|encrypt|auth|guard|rasp|frida|tamper|token|ssl/.test(s)) return 'Security';
   if (/git|github|jenkins|ci[\s\/-]?cd|pipeline|deploy/.test(s)) return 'CI/CD & Git';
-  if (/architecture|system[\s\/-]?design|kmp|multiplatform|repository|mvvm|library|retrofit|glide|task|saga|circuit/.test(s)) return 'Architecture';
+  if (/architecture|system[\s\/-]?design|kmp|multiplatform|repository|mvvm|library|retrofit|glide|task|saga|circuit|agentic|ai|machinelearning/.test(s)) return 'Architecture';
   return 'Android';
 }
 
@@ -38,7 +38,7 @@ function calculateReadingTime(text) {
 (async () => {
   try {
     console.log(`Fetching latest articles for ${DEVTO_USER}...`);
-    const devArticles = await fetchJson(`https://dev.to/api/articles/latest?username=${DEVTO_USER}`);
+    const devArticles = await fetchJson(`https://dev.to/api/articles?username=${DEVTO_USER}&per_page=30`);
     if (!Array.isArray(devArticles) || !devArticles.length) {
       console.log('No articles found from Dev.to API.');
       return;
@@ -102,7 +102,8 @@ function calculateReadingTime(text) {
 
     // Update total count
     const totalCount = updatedInitial.length;
-    blog = blog.replace(/\b\d+\+/g, `${totalCount}+`);
+    blog = blog.replace(/\b\d+\+\s+in-depth articles/g, `${totalCount}+ in-depth articles`);
+    blog = blog.replace(/<span class="val">\d+\+<\/span>\s*<span class="lbl">Articles<\/span>/g, `<span class="val">${totalCount}+</span><span class="lbl">Articles</span>`);
 
     fs.writeFileSync('blog/index.html', blog, 'utf8');
     console.log(`Successfully added ${newArticles.length} new articles! Total count: ${totalCount}`);

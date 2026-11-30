@@ -551,12 +551,6 @@
       color: #38bdf8;
       letter-spacing: .06em;
     }
-    @media (max-width: 380px) {
-      .rc-hud-radar { width: 300px; height: 300px; }
-      .rc-core { max-width: 195px; }
-      .rc-title { font-size: .82rem; }
-      .rc-desc { font-size: .65rem; }
-    }
     .rc-counter span {
       color: #fff;
       font-weight: 700;
@@ -572,9 +566,100 @@
       max-width: 820px;
       margin: 0 auto;
     }
+
+    /* Mobile Radar & HUD Optimization */
     @media (max-width: 640px) {
+      .rc-hud-container {
+        padding: 24px 14px 20px;
+        margin: 22px 0;
+        border-radius: 18px;
+      }
+      .rc-hud-header {
+        margin-bottom: 16px;
+      }
+      .rc-hud-badge {
+        font-size: .62rem;
+        padding: 5px 12px;
+        margin-bottom: 8px;
+      }
+      .rc-hud-heading {
+        font-size: 1.25rem;
+      }
+      .rc-hud-radar {
+        width: min(290px, calc(100vw - 48px));
+        height: min(290px, calc(100vw - 48px));
+        margin: 0 auto 20px;
+      }
+      .rc-ring-dashed {
+        inset: 12px;
+      }
+      .rc-orbit-runner {
+        inset: 12px;
+      }
+      .rc-runner-dot {
+        width: 20px;
+        height: 20px;
+        top: -10px;
+        left: calc(50% - 10px);
+      }
+      .rc-runner-dot svg {
+        width: 10px;
+        height: 10px;
+      }
+      .rc-ring-inner {
+        inset: 26px;
+      }
+      .rc-core {
+        max-width: min(210px, 72vw);
+        padding: 0 8px;
+      }
+      .rc-kicker {
+        font-size: .56rem;
+        margin-bottom: 4px;
+        letter-spacing: .12em;
+      }
+      .rc-title {
+        font-size: .88rem;
+        margin-bottom: 4px;
+      }
+      .rc-desc {
+        font-size: .70rem;
+        line-height: 1.35;
+        margin-bottom: 6px;
+        -webkit-line-clamp: 2;
+        line-clamp: 2;
+      }
+      .rc-counter {
+        font-size: .60rem;
+        letter-spacing: .04em;
+      }
       .rc-skills-grid {
         grid-template-columns: 1fr;
+        gap: 8px;
+      }
+      .rc-skill-btn {
+        padding: 8px 14px;
+        font-size: .75rem;
+        gap: 8px;
+        border-radius: 999px;
+        width: 100%;
+        box-sizing: border-box;
+      }
+    }
+
+    @media (max-width: 360px) {
+      .rc-hud-radar {
+        width: 255px;
+        height: 255px;
+      }
+      .rc-core {
+        max-width: 175px;
+      }
+      .rc-title {
+        font-size: .80rem;
+      }
+      .rc-desc {
+        font-size: .64rem;
       }
     }
     .rc-skill-btn {

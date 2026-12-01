@@ -2,8 +2,8 @@ name: Sync Dev.to Articles
 
 on:
   schedule:
-    # Runs every 6 hours automatically
-    - cron: '0 */6 * * *'
+    # Runs every 30 minutes automatically
+    - cron: '*/30 * * * *'
   workflow_dispatch: # Allows manual 1-click trigger from GitHub Actions tab
 
 permissions:

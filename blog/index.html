@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Padmakar | Tech Blog — Android, KMP &amp; Mobile Security | Padmakar Garg</title>
-  <meta name="description" content="Official engineering blog by Padmakar (Padmakar Garg) — Senior Android Developer &amp; Mobile Security Engineer. 40+ in-depth articles on Kotlin, Jetpack Compose, Kotlin Multiplatform, system design, and security.">
+  <meta name="description" content="Official engineering blog by Padmakar (Padmakar Garg) — Senior Android Developer &amp; Mobile Security Engineer. 41+ in-depth articles on Kotlin, Jetpack Compose, Kotlin Multiplatform, system design, and security.">
   <meta name="keywords" content="Padmakar, Padmakar Garg, gargpadmakar, Padmakar blog, Padmakar articles, Android developer blog, Kotlin Multiplatform, Jetpack Compose, Mobile Security, Padmakar tech tutorials">
   <meta name="author" content="Padmakar (Padmakar Garg)">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
@@ -1945,8 +1945,8 @@ window.handleImgError = function(img, secUrl, topic, title) {
 
     var DEVTO_USER = 'gargpadmakar';
     var MEDIUM_USER = 'worldpadmakar007';
-    var CACHE_KEY = 'pg_blog_articles_cache_v22';
-    var CACHE_TIME_KEY = 'pg_blog_articles_time_v22';
+    var CACHE_KEY = 'pg_blog_articles_cache_v23';
+    var CACHE_TIME_KEY = 'pg_blog_articles_time_v23';
     var TTL = 2 * 60 * 1000;
     var PAGE_SIZE = 8;
 
@@ -2360,6 +2360,7 @@ window.handleImgError = function(img, secUrl, topic, title) {
 
     // Pre-populate with all 39 articles immediately
     var INITIAL_ARTICLES = [
+      {"title":"Beyond Coding: 15 Real-World Android Engineering Interview Questions with Answers","description":"Practical Android interview scenarios covering production crashes, memory leaks, performance, concurrency, offline-first sync, release management, security, testing, and architecture—with Kotlin examples.","url":"https://dev.to/gargpadmakar/beyond-coding-15-real-world-android-engineering-interview-questions-with-answers-19gc","date":1796100952000,"readingTime":13,"source":"dev.to","topic":"Android","image":"https://dev-to-uploads.s3.us-east-2.amazonaws.com/uploads/articles/z883jprhuc38fbnm8hx7.png"},
       {"title":"Gen AI vs Agentic AI: From Generating Content to Taking Action","description":"Understand Generative AI and Agentic AI, how they differ, how agents plan and use tools, real-world examples, architecture, risks, and a practical learning path.","url":"https://dev.to/gargpadmakar/gen-ai-vs-agentic-ai-from-generating-content-to-taking-action-4n36","date":1796018190000,"readingTime":7,"source":"dev.to","topic":"Architecture","image":"https://dev-to-uploads.s3.us-east-2.amazonaws.com/uploads/articles/2w2shx5at4vh3qmh7q8i.png"},
       {"title":"Android System Design: From Fundamentals to Production-Ready Architecture","description":"A practical guide to Android system design covering HLD, LLD, app architecture, networking, offline-first data, concurrency, performance, security, scalability, and real-world case studies.","url":"https://dev.to/gargpadmakar/android-system-design-from-fundamentals-to-production-ready-architecture-2pp6","date":1796016587000,"readingTime":13,"source":"dev.to","topic":"Architecture","image":"https://dev-to-uploads.s3.us-east-2.amazonaws.com/uploads/articles/xy3sjruo8o33596d1d2v.png"},
       {"title":"Building KotlinImageLoader: A Modular Image Loading Library for Android","description":"Deep dive into the architecture and engineering of KotlinImageLoader, a modular, Kotlin-first Android image loading SDK with Jetpack Compose, multi-tier LRU caching, and EXIF handling.","url":"https://dev.to/gargpadmakar/building-kotlinimageloader-a-modular-image-loading-library-for-android-254f","date":1795802125000,"readingTime":5,"source":"dev.to","topic":"Architecture","image":"https://raw.githubusercontent.com/gargpadmakar/KotlinImageLoader/main/art/devto_cover_1000x420.png"},
@@ -2472,7 +2473,7 @@ window.handleImgError = function(img, secUrl, topic, title) {
     }
 
     // 1. Live Instant Fetch from Dev.to /latest - NON-BLOCKING (renders within 150ms!)
-    fetch('https://dev.to/api/articles?username=' + DEVTO_USER + '&per_page=30&_t=' + Date.now())
+    fetch('https://dev.to/api/articles?username=' + DEVTO_USER + '&per_page=30&_t=' + Date.now(), { cache: 'no-store' })
       .then(function(r){ return r.ok ? r.json() : []; })
       .then(function(arr){
         if (Array.isArray(arr) && arr.length) {
@@ -2483,7 +2484,7 @@ window.handleImgError = function(img, secUrl, topic, title) {
       .catch(function(){});
 
     // 2. Dev.to Full REST archive in background
-    fetch('https://dev.to/api/articles?username=' + DEVTO_USER + '&per_page=100&_t=' + Date.now())
+    fetch('https://dev.to/api/articles?username=' + DEVTO_USER + '&per_page=100&_t=' + Date.now(), { cache: 'no-store' })
       .then(function(r){ return r.ok ? r.json() : []; })
       .then(function(arr){
         if (Array.isArray(arr) && arr.length) {

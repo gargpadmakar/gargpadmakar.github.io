@@ -1,6 +1,6 @@
 // Vercel / Netlify-style serverless function: POST /api/contact
 // Needs: npm i nodemailer
-// Configured with Gmail SMTP & pgdev1811@gmail.com
+// Configured via environment variables (SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS, MAIL_TO)
 
 const nodemailer = require("nodemailer");
 
@@ -30,11 +30,16 @@ module.exports = async (req, res) => {
     return res.status(400).json({ ok: false, error: "Input too long" });
   }
 
-  const host = process.env.SMTP_HOST || "smtp.gmail.com";
-  const port = Number(process.env.SMTP_PORT || 465);
-  const user = process.env.SMTP_USER || "pgdev1811@gmail.com";
-  const pass = process.env.SMTP_PASS || "xhwteongdfldcnlz";
-  const mailTo = process.env.MAIL_TO || "pgdev1811@gmail.com";
+  const host = process.env.SMTP_HOST;
+  const port = Number(process.env.SMTP_PORT) || 465;
+  const user = process.env.SMTP_USER;
+  const pass = process.env.SMTP_PASS;
+  const mailTo = process.env.MAIL_TO || user;
+
+  if (!host || !user || !pass || !mailTo) {
+    console.error("Missing required SMTP environment variables (SMTP_HOST, SMTP_USER, SMTP_PASS, MAIL_TO)");
+    return res.status(500).json({ ok: false, error: "Server email configuration is missing" });
+  }
 
   const transporter = nodemailer.createTransport({
     host: host,
